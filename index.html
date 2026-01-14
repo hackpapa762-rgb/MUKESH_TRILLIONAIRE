@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUKESH - The Trillionaire</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: radial-gradient(circle at center, #1a1d3a 0%, #050608 100%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            overflow: hidden;
+            color: white;
+            position: relative;
+        }
+
+        /* --- HEAVY TRILLIONAIRE ANIMATIONS --- */
+        
+        /* Gold Dust & Money Rain */
+        .money {
+            position: absolute;
+            color: gold;
+            font-weight: bold;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            filter: drop-shadow(0 0 5px gold);
+            animation: moneyRain linear infinite;
+        }
+
+        @keyframes moneyRain {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            width: 100%;
+            padding: 20px;
+        }
+
+        h1.gold-text {
+            font-size: clamp(3rem, 10vw, 5rem);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            font-weight: 900;
+            background: linear-gradient(to bottom, #fffebb 0%, #d4af37 50%, #b8860b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.9));
+            margin-bottom: 5px;
+        }
+
+        .divider {
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d4af37, #fffebb, #d4af37, transparent);
+            margin: 10px auto 25px auto;
+            box-shadow: 0 0 15px #d4af37;
+        }
+
+        .quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            color: #f0f0f0;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        #musicBtn {
+            background: linear-gradient(180deg, #d4af37 0%, #b8860b 100%);
+            border: 2px solid #fffebb;
+            padding: 18px 50px;
+            border-radius: 50px;
+            color: white;
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        #musicBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 50px #d4af37;
+        }
+
+        /* --- BIGGER CIRCLE WITH DIVINE GLOW --- */
+        .profile-container {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            margin: 0 auto;
+        }
+
+        /* Pulsing Glow behind image */
+        .glow-circle {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(212,175,55,0.4) 0%, transparent 70%);
+            animation: pulseGlow 3s infinite ease-in-out;
+            border-radius: 50%;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { width: 350px; height: 350px; opacity: 0.5; }
+            50% { width: 450px; height: 450px; opacity: 0.2; }
+        }
+
+        .image-circle-container {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            border: 4px solid #d4af37;
+            overflow: hidden;
+            z-index: 5;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 15px auto;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Rotating Ring Animation */
+        .ring {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            border: 8px solid transparent;
+            border-top-color: #fffebb;
+            animation: spin 2s linear infinite;
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 500px) {
+            .profile-container { width: 280px; height: 280px; }
+            .image-circle-container { width: 250px; height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="gold-text">MUKESH</h1>
+        <div class="divider"></div>
+        <p class="quote">"The world's first Multi-Trillionaire."</p>
+
+        <button id="musicBtn">
+            <span id="icon">▶</span> <span id="btnText">Resume Anthem</span>
+        </button>
+
+        <div class="profile-container">
+            <div class="glow-circle"></div>
+            <div class="image-circle-container">
+                <div class="ring"></div>
+                <img src="mkh.png" alt="Mukesh" class="profile-img">
+            </div>
+        </div>
+    </div>
+
+    <audio id="anthem" loop>
+        <source src="tle.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // --- TRILLIONAIRE ANIMATION: MONEY & GOLD RAIN ---
+        const symbols = ['$', '₹', '💰', '₿', '♦', '✦'];
+        
+        function spawnMoney() {
+            const money = document.createElement('div');
+            money.classList.add('money');
+            money.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            
+            money.style.left = Math.random() * 100 + 'vw';
+            money.style.fontSize = Math.random() * 20 + 15 + 'px';
+            money.style.animationDuration = Math.random() * 3 + 2 + 's'; // Fast rain
+            
+            document.body.appendChild(money);
+            
+            setTimeout(() => {
+                money.remove();
+            }, 5000);
+        }
+
+        // Heavy spawning
+        setInterval(spawnMoney, 100);
+
+        // Music Control
+        const btn = document.getElementById('musicBtn');
+        const audio = document.getElementById('anthem');
+        const icon = document.getElementById('icon');
+        const text = document.getElementById('btnText');
+        let playing = false;
+
+        btn.onclick = () => {
+            if(!playing) {
+                audio.play();
+                icon.innerText = '❚❚';
+                text.innerText = 'Pause Anthem';
+                playing = true;
+            } else {
+                audio.pause();
+                icon.innerText = '▶';
+                text.innerText = 'Resume Anthem';
+                playing = false;
+            }
+        };
+    </script>
+</body>
+</html>
